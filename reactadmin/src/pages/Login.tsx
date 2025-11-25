@@ -2,6 +2,8 @@ import { useForm } from "react-hook-form";
 import type { SubmitHandler } from "react-hook-form";
 import { login } from "../services/AuthService";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { setToast } from "../redux/slice/ToastSlice";
 
 type Inputs = {
     username: string;
@@ -10,6 +12,7 @@ type Inputs = {
 
 const Login = () => {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
 
     const {
         register,
@@ -22,6 +25,7 @@ const Login = () => {
 
         if (logged === true) {
             navigate('/dashboard');
+            dispatch(setToast({message: 'Đăng nhập hệ thống thành công', type: 'success'}))
         } 
     };
 
