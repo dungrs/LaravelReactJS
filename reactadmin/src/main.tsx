@@ -4,29 +4,44 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { store } from "./redux/Store";
 import { Provider } from "react-redux";
 
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
 
 import { ToastContainer } from "react-toastify";
-import { ToastProvider } from "./contexts/ToastContext";
+// import { ToastProvider } from "./contexts/ToastContext";
+import AuthMiddleware from "./middleware/AuthMiddleware";
+import LoginMiddleware from "./middleware/LoginMiddleware";
+
+import Layout from "./components/layout";
+import Login from "./pages/login";
+import Dashboard from "./pages/dashboard";
+import User from "./pages/user/user";
 
 const router = createBrowserRouter([
     {
         path: "/admin",
-        element: <Login />,
+        element: (
+            <LoginMiddleware>
+                <Login />
+            </LoginMiddleware>
+        ),
     },
     {
-        path: "/dashboard",
-        element: <Dashboard />,
+        path: "/",
+        element: (
+            <AuthMiddleware>
+                <Layout />
+            </AuthMiddleware>
+        ),
+        children: [
+            { path: "/dashboard", element: <Dashboard />,},
+            { path: "/User", element: <User />,},
+        ]
     },
 ]);
 
 createRoot(document.getElementById("root")!).render(
     <Provider store={store}>
-        <ToastProvider>
-            <RouterProvider router={router} />
-            <ToastContainer />
-        </ToastProvider>
+        <RouterProvider router={router} />
+        <ToastContainer />
     </Provider>
 
     // <StrictMode>

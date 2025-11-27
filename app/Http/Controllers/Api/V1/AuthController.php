@@ -3,56 +3,153 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\AuthRequest;
-use Symfony\Component\HttpFoundation\Response;
+use App\Http\Resources\UserResource;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cookie;
+use Symfony\Component\HttpFoundation\Response;
+use Tymon\JWTAuth\Facades\JWTAuth;
 
 class AuthController extends Controller
 {
+    private $refreshTTL;  // phút
+
     public function __construct()
     {
-        // Middleware auth:api, bỏ comment nếu muốn bảo vệ các route trừ login
-        // $this->middleware('auth:api')->except(['login']);
+        $this->refreshTTL = config('jwt.refresh_ttl'); 
     }
 
     /**
-     * Login user và trả về JWT token
+     * Login và trả token
      */
     public function login(AuthRequest $request): JsonResponse
     {
         $credentials = [
-            'email' => $request->input('username'), // nếu bạn dùng email làm username
+            'email'    => $request->input('username'),
             'password' => $request->input('password'),
         ];
 
-        // Kiểm tra thông tin đăng nhập
         if (!$token = Auth::attempt($credentials)) {
             return response()->json([
                 'error' => 'Tài khoản hoặc mật khẩu không chính xác!'
             ], Response::HTTP_UNAUTHORIZED);
         }
 
-        // Tạo cookie để gửi token về client
-        $cookie = Cookie::make(
-            'access_token', // tên cookie
-            $token,         // giá trị token
-            Auth::factory()->getTTL(), // thời gian sống (phút)
-        );
+        $user = auth()->user();
 
-        return $this->respondWithToken($token)->withCookie($cookie);
+        [$accessCookie, $refreshCookie, $refreshToken] =
+            $this->generateCookies($user, $token);
+
+        return $this->respondWithToken(
+            $token,
+            $refreshToken,
+            $user,
+        )
+        ->withCookie($accessCookie)
+        ->withCookie($refreshCookie);
     }
 
     /**
-     * Trả JWT token chuẩn
+     * Chuẩn hóa dữ liệu trả về
      */
-    protected function respondWithToken(string $token): JsonResponse
+    protected function respondWithToken(
+        string $token,
+        string $refreshToken,
+        User $user,
+
+    ): JsonResponse
     {
         return response()->json([
-            'access_token' => $token,
-            'token_type'   => 'bearer',
-            'expires_in'   => Auth::factory()->getTTL() * 60, // TTL tính theo giây
-        ], Response::HTTP_OK);
+            'user'                => new UserResource($user),
+            'access_token'        => $token,
+            'refresh_token'       => $refreshToken,
+            'token_type'          => 'bearer',
+        ]);
+    }
+
+    /**
+     * Thông tin user hiện tại
+     */
+    public function me(): JsonResponse
+    {
+        return response()->json(new UserResource(auth()->user()), 200);
+    }
+
+    /**
+     * Refresh token
+     */
+    public function refresh(Request $request): JsonResponse
+    {
+        try {
+            if ($request->hasCookie('refresh_token')) {
+                $refreshToken = $request->cookie('refresh_token');
+                $decoded = JWTAuth::getJWTProvider()->decode($refreshToken);
+
+                $user = User::findOrFail($decoded['user_id']);
+
+                $newAccess = Auth::login($user);
+                [$accessCookie, $refreshCookie, $newRefreshToken] =
+                    $this->generateCookies($user, $newAccess);
+
+                return $this->respondWithToken(
+                    $newAccess,
+                    $newRefreshToken,
+                    $user,
+                )
+                ->withCookie($accessCookie)
+                ->withCookie($refreshCookie);
+            } else {
+                // return response()->json(['message' => 'Token không hợp lệ!'], 401);
+                die();
+            }
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Token không hợp lệ!'], 401);
+        }
+    }
+
+    /**
+     * Tạo cookies
+     */
+    private function generateCookies(User $user, string $accessToken): array
+    {
+        // Payload refresh token
+        $refreshPayload = [
+            'user_id'    => $user->id,
+            'expires_in' => $this->refreshTTL,
+            'random'     => uniqid()
+        ];
+
+        $refreshToken = JWTAuth::getJWTProvider()->encode($refreshPayload);
+
+        // Access cookie
+        $accessCookie = Cookie::make(
+            'access_token',
+            $accessToken,
+            auth()->factory()->getTTL(), // phút
+            '/',
+            null,
+            true,
+            true,
+            false,
+            'None'
+        );
+
+        // Refresh cookie
+        $refreshCookie = Cookie::make(
+            'refresh_token',
+            $refreshToken,
+            config('jwt.refresh_ttl'), // phút
+            '/',
+            null,
+            true,
+            true,
+            false,
+            'None'
+        );
+
+        return [$accessCookie, $refreshCookie, $refreshToken];
     }
 }

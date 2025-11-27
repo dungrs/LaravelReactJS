@@ -1,4 +1,5 @@
-import axiosInstance from "../configs/Axios";
+import type { User } from "@/types/User";
+import axios from "../configs/Axios";
 import { handleAxiosError } from "../helpers/AxiosHelper";
 
 type LoginPayload = {
@@ -6,15 +7,42 @@ type LoginPayload = {
     password: string;
 };
 
-// Đánh dấu async để có thể dùng await
-const login = async (payload: LoginPayload): Promise<boolean> => {
+type LoginResponse = {
+    success: boolean;
+    data?: User;
+};
+
+// Hàm login
+const login = async (payload: LoginPayload): Promise<LoginResponse> => {
     try {
-        await axiosInstance.post("auth/login", payload);
-        return true;
+        const response = await axios.post("auth/login", payload);
+        // Giả sử backend trả về { user, token }
+        return {
+            success: true,
+            data: response.data.user,
+        };
     } catch (error) {
-        handleAxiosError(error)
-        return false;
+        handleAxiosError(error);
+        return {
+            success: false,
+        };
     }
 };
 
-export { login };
+// Lấy thông tin user hiện tại
+const fetchUser = async (): Promise<LoginResponse> => {
+    try {
+        const response = await axios.get("/auth/me");
+        return {
+            success: true,
+            data: response.data
+        };
+    } catch (error) {
+        handleAxiosError(error);
+        return {
+            success: false
+        };
+    }
+};
+
+export { login, fetchUser };
