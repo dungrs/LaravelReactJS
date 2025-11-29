@@ -1,6 +1,10 @@
 import Breadcrumb from "@/components/breadcrumb"
+import { pagination } from "@/services/UserService"
+import { useQuery } from 'react-query'
 
 const User = () => {
+    const { data } = useQuery('users', pagination);
+
     return (
         <>
             <div className="relative min-h-screen group-data-[sidebar-size=sm]:min-h-sm">
@@ -38,7 +42,6 @@ const User = () => {
                                     </div>
                                     <div className="card-body">
                                         <div className="-mx-5 -mb-5 overflow-x-auto">
-
                                             <table className="w-full border-separate table-custom border-spacing-y-1 whitespace-nowrap">
                                                 <thead className="text-left">
                                                     <tr className="relative rounded-md bg-slate-100 dark:bg-zink-600 after:absolute ltr:after:border-l-2 rtl:after:border-r-2 ltr:after:left-0 rtl:after:right-0 after:top-0 after:bottom-0 after:border-transparent [&.active]:after:border-custom-500 [&.active]:bg-slate-100 dark:[&.active]:bg-zink-600">
@@ -52,92 +55,52 @@ const User = () => {
                                                         <th className="px-3.5 py-2.5 first:pl-5 last:pr-5 font-semibold sort" data-sort="location">Location</th>
                                                         <th className="px-3.5 py-2.5 first:pl-5 last:pr-5 font-semibold sort" data-sort="email">Email</th>
                                                         <th className="px-3.5 py-2.5 first:pl-5 last:pr-5 font-semibold sort" data-sort="phone-number">Phone Number</th>
-                                                        <th className="px-3.5 py-2.5 first:pl-5 last:pr-5 font-semibold sort" data-sort="joining-date">Joining Date</th>
                                                         <th className="px-3.5 py-2.5 first:pl-5 last:pr-5 font-semibold sort" data-sort="status">Status</th>
                                                         <th className="px-3.5 py-2.5 first:pl-5 last:pr-5 font-semibold">Action</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody className="list">
-                                                    <tr className="relative rounded-md after:absolute ltr:after:border-l-2 rtl:after:border-r-2 ltr:after:left-0 rtl:after:right-0 after:top-0 after:bottom-0 after:border-transparent [&.active]:after:border-custom-500 [&.active]:bg-slate-100 dark:[&.active]:bg-zink-600">
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5">
-                                                            <div className="flex items-center h-full">
-                                                                <input id="Checkbox1" className="size-4 bg-white border border-slate-200 checked:bg-none dark:bg-zink-700 dark:border-zink-500 rounded-sm appearance-none arrow-none relative after:absolute after:content-['\eb7b'] after:top-0 after:left-0 after:font-remix after:leading-none after:opacity-0 checked:after:opacity-100 after:text-custom-500 checked:border-custom-500 dark:after:text-custom-500 dark:checked:border-custom-800 cursor-pointer" type="checkbox" />
-                                                            </div>
-                                                        </td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5"><a href="#!" className="transition-all duration-150 ease-linear text-custom-500 hover:text-custom-600 user-id">#ST1500001</a></td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5">
-                                                            <div className="flex items-center gap-2">
-                                                                <div className="flex items-center justify-center font-medium rounded-full size-10 shrink-0 bg-slate-200 text-slate-800 dark:text-zink-50 dark:bg-zink-600">
-                                                                    <img src="assets/images/avatar-2.png" alt="" className="h-10 rounded-full" />
-                                                                </div>
-                                                                <div className="grow">
-                                                                    <h6 className="mb-1"><a href="#!" className="name">Marie Prohaska</a></h6>
-                                                                    <p className="text-slate-500 dark:text-zink-200">Graphic Designer</p>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5 location">United Kingdom</td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5 email">prohaska@starcode.com</td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5 phone-number">853 565 9802</td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5 joining-date">04 Jan, 2023</td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5"><span className="px-2.5 py-0.5 text-xs font-medium rounded border bg-green-100 border-transparent text-green-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="check-circle" className="size-3 mr-1.5"></i> Verified</span></td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5">
-                                                            <div className="relative dropdown">
-                                                                <button className="flex items-center justify-center size-[30px] dropdown-toggle p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" id="usersAction1" data-bs-toggle="dropdown"><i data-lucide="more-horizontal" className="size-3"></i></button>
-                                                                <ul className="absolute z-50 hidden py-2 mt-1 ltr:text-left rtl:text-right list-none bg-white rounded-md shadow-md dropdown-menu min-w-[10rem] dark:bg-zink-600" aria-labelledby="usersAction1">
-                                                                    <li>
-                                                                        <a className="block px-4 py-1.5 text-base transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="pages-account.html"><i data-lucide="eye" className="inline-block size-3 ltr:mr-1 rtl:ml-1"></i> <span className="align-middle">Overview</span></a>
-                                                                    </li>
-                                                                    <li>
-                                                                        <a data-modal-target="addUserModal" className="block px-4 py-1.5 text-base transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="#!"><i data-lucide="file-edit" className="inline-block size-3 ltr:mr-1 rtl:ml-1"></i> <span className="align-middle">Edit</span></a>
-                                                                    </li>
-                                                                    <li>
-                                                                        <a data-modal-target="deleteModal" className="block px-4 py-1.5 text-base transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="#!"><i data-lucide="trash-2" className="inline-block size-3 ltr:mr-1 rtl:ml-1"></i> <span className="align-middle">Delete</span></a>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr className="relative rounded-md after:absolute ltr:after:border-l-2 rtl:after:border-r-2 ltr:after:left-0 rtl:after:right-0 after:top-0 after:bottom-0 after:border-transparent [&.active]:after:border-custom-500 [&.active]:bg-slate-100 active dark:[&.active]:bg-zink-600">
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5">
-                                                            <div className="flex items-center h-full">
-                                                                <input id="Checkbox2" className="size-4 bg-white border border-slate-200 checked:bg-none dark:bg-zink-700 dark:border-zink-500 rounded-sm appearance-none arrow-none relative after:absolute after:content-['\eb7b'] after:top-0 after:left-0 after:font-remix after:leading-none after:opacity-0 checked:after:opacity-100 after:text-custom-500 checked:border-custom-500 dark:after:text-custom-500 dark:checked:border-custom-800 cursor-pointer" type="checkbox" checked />
-                                                            </div>
-                                                        </td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5"><a href="#!" className="transition-all duration-150 ease-linear text-custom-500 hover:text-custom-600 user-id">#ST1500002</a></td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5">
-                                                            <div className="flex items-center gap-2">
-                                                                <div className="flex items-center justify-center font-medium rounded-full size-10 shrink-0 bg-slate-200 text-slate-800 dark:text-zink-50 dark:bg-zink-600">
-                                                                    <img src="assets/images/avatar-3.png" alt="" className="h-10 rounded-full" />
-                                                                </div>
-                                                                <div className="grow">
-                                                                    <h6 className="mb-1"><a href="#!" className="name">Jaqueline Hammes</a></h6>
-                                                                    <p className="text-slate-500 dark:text-zink-200">ASP.Net Developer</p>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5 location">Brazil</td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5 email">jaqueline@starcode.com</td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5 phone-number">546 6334 586</td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5 joining-date">18 Jan, 2023</td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5"><span className="px-2.5 py-0.5 inline-flex items-center text-xs font-medium rounded border bg-slate-100 border-transparent text-slate-500 dark:bg-slate-500/20 dark:text-zink-200 dark:border-transparent status"><i data-lucide="loader" className="size-3 mr-1.5"></i> Waiting</span></td>
-                                                        <td className="px-3.5 py-2.5 first:pl-5 last:pr-5">
-                                                            <div className="relative dropdown">
-                                                                <button className="flex items-center justify-center size-[30px] dropdown-toggle p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20" id="usersAction2" data-bs-toggle="dropdown"><i data-lucide="more-horizontal" className="size-3"></i></button>
-                                                                <ul className="absolute z-50 hidden py-2 mt-1 ltr:text-left rtl:text-right list-none bg-white rounded-md shadow-md dropdown-menu min-w-[10rem] dark:bg-zink-600" aria-labelledby="usersAction2">
-                                                                    <li>
-                                                                        <a className="block px-4 py-1.5 text-base transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="pages-account.html"><i data-lucide="eye" className="inline-block size-3 ltr:mr-1 rtl:ml-1"></i> <span className="align-middle">Overview</span></a>
-                                                                    </li>
-                                                                    <li>
-                                                                        <a data-modal-target="addUserModal" className="block px-4 py-1.5 text-base transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="#!"><i data-lucide="file-edit" className="inline-block size-3 ltr:mr-1 rtl:ml-1"></i> <span className="align-middle">Edit</span></a>
-                                                                    </li>
-                                                                    <li>
-                                                                        <a data-modal-target="deleteModal" className="block px-4 py-1.5 text-base transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="#!"><i data-lucide="trash-2" className="inline-block size-3 ltr:mr-1 rtl:ml-1"></i> <span className="align-middle">Delete</span></a>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
+                                                        { data && data.map((user:any, index:number) => (
+                                                            <tr key={index} className="relative rounded-md after:absolute ltr:after:border-l-2 rtl:after:border-r-2 ltr:after:left-0 rtl:after:right-0 after:top-0 after:bottom-0 after:border-transparent [&.active]:after:border-custom-500 [&.active]:bg-slate-100 dark:[&.active]:bg-zink-600">
+                                                                <td className="px-3.5 py-2.5 first:pl-5 last:pr-5">
+                                                                    <div className="flex items-center h-full">
+                                                                        <input id="Checkbox1" className="size-4 bg-white border border-slate-200 checked:bg-none dark:bg-zink-700 dark:border-zink-500 rounded-sm appearance-none arrow-none relative after:absolute after:content-['\eb7b'] after:top-0 after:left-0 after:font-remix after:leading-none after:opacity-0 checked:after:opacity-100 after:text-custom-500 checked:border-custom-500 dark:after:text-custom-500 dark:checked:border-custom-800 cursor-pointer" type="checkbox" />
+                                                                    </div>
+                                                                </td>
+                                                                <td className="px-3.5 py-2.5 first:pl-5 last:pr-5"><a href="#!" className="transition-all duration-150 ease-linear text-custom-500 hover:text-custom-600 user-id">{user.id}</a></td>
+                                                                <td className="px-3.5 py-2.5 first:pl-5 last:pr-5">
+                                                                    <div className="flex items-center gap-2">
+                                                                        <div className="flex items-center justify-center font-medium rounded-full size-10 shrink-0 bg-slate-200 text-slate-800 dark:text-zink-50 dark:bg-zink-600">
+                                                                            <img src="assets/images/avatar-2.png" alt="" className="h-10 rounded-full" />
+                                                                        </div>
+                                                                        <div className="grow">
+                                                                            <h6 className="mb-1"><a href="#!" className="name">{user.name}</a></h6>
+                                                                            <p className="text-slate-500 dark:text-zink-200">Graphic Designer</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                                <td className="px-3.5 py-2.5 first:pl-5 last:pr-5">{user.address ?? '-'}</td>
+                                                                <td className="px-3.5 py-2.5 first:pl-5 last:pr-5">{user.email}</td>
+                                                                <td className="px-3.5 py-2.5 first:pl-5 last:pr-5">{user.phone ?? '-'}</td>
+                                                                <td className="px-3.5 py-2.5 first:pl-5 last:pr-5"><span className="px-2.5 py-0.5 text-xs font-medium rounded border bg-green-100 border-transparent text-green-500 dark:bg-green-500/20 dark:border-transparent inline-flex items-center status"><i data-lucide="check-circle" className="size-3 mr-1.5"></i> Verified</span></td>
+                                                                <td className="px-3.5 py-2.5 first:pl-5 last:pr-5">
+                                                                    <div className="relative dropdown">
+                                                                        <button id="orderAction1" data-bs-toggle="dropdown" className="flex items-center justify-center size-[30px] dropdown-toggle p-0 text-slate-500 btn bg-slate-100 hover:text-white hover:bg-slate-600 focus:text-white focus:bg-slate-600 focus:ring focus:ring-slate-100 active:text-white active:bg-slate-600 active:ring active:ring-slate-100 dark:bg-slate-500/20 dark:text-slate-400 dark:hover:bg-slate-500 dark:hover:text-white dark:focus:bg-slate-500 dark:focus:text-white dark:active:bg-slate-500 dark:active:text-white dark:ring-slate-400/20"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="more-horizontal" className="lucide lucide-more-horizontal size-3"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+                                                                        <ul className="absolute z-50 py-2 mt-1 ltr:text-left rtl:text-right list-none bg-white rounded-md shadow-md dropdown-menu min-w-[10rem] dark:bg-zink-600 hidden" aria-labelledby="orderAction1" data-popper-placement="bottom-start" style={{ position: "absolute", inset: "0px auto auto 0px", margin: "0px", transform: "translate3d(1670.43px, 677.966px, 0px)" }}>
+                                                                            <li>
+                                                                                <a className="block px-4 py-1.5 text-base transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="apps-ecommerce-order-overview.html"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="eye" className="lucide lucide-eye inline-block size-3 ltr:mr-1 rtl:ml-1"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg> <span className="align-middle">Overview</span></a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a data-modal-target="addOrderModal" className="block px-4 py-1.5 text-base transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="#!"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-edit" className="lucide lucide-file-edit inline-block size-3 ltr:mr-1 rtl:ml-1"><path d="M4 13.5V4a2 2 0 0 1 2-2h8.5L20 7.5V20a2 2 0 0 1-2 2h-5.5"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M10.42 12.61a2.1 2.1 0 1 1 2.97 2.97L7.95 21 4 22l.99-3.95 5.43-5.44Z"></path></svg> <span className="align-middle">Edit</span></a>
+                                                                            </li>
+                                                                            <li>
+                                                                                <a data-modal-target="deleteModal" className="block px-4 py-1.5 text-base transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:bg-slate-100 hover:text-slate-500 focus:bg-slate-100 focus:text-slate-500 dark:text-zink-100 dark:hover:bg-zink-500 dark:hover:text-zink-200 dark:focus:bg-zink-500 dark:focus:text-zink-200" href="#!"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" className="lucide lucide-trash-2 inline-block size-3 ltr:mr-1 rtl:ml-1"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg> <span className="align-middle">Delete</span></a>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        ))}
                                                 </tbody>
                                             </table>
                                             <div className="noresult" style={{ display: "none" }}>
@@ -148,6 +111,7 @@ const User = () => {
                                                 </div>
                                             </div>
                                         </div>
+
                                         <div className="flex flex-col items-center mt-8 md:flex-row">
                                             <div className="mb-4 grow md:mb-0">
                                                 <p className="text-slate-500 dark:text-zink-200">Showing <b>10</b> of <b>57</b> Results</p>

@@ -638,7 +638,9 @@ window.addEventListener('click', function (e) {
 });
 
 //Lucide icons js
-lucide.createIcons();
+setTimeout(() => {
+    lucide.createIcons();
+}, 500)
 
 // Get references to all the buttons with the "toggle-button" class
 var toggleButtons = document.querySelectorAll('.toggle-button');

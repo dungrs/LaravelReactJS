@@ -18,12 +18,16 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Thiều Lê Dũng',
-            'email' => 'dungnhung1209@gmail.com',
-            'password' => Hash::make('dungnhung'),
-            'address' => '310 Co Nhue, Ha Noi',
-            'phone' => '091188136'
+        // User::factory()->create([
+        //     'name' => 'Thiều Lê Dũng',
+        //     'email' => 'dungnhung1209@gmail.com',
+        //     'password' => Hash::make('dungnhung'),
+        //     'address' => '310 Co Nhue, Ha Noi',
+        //     'phone' => '091188136'
+        // ]);
+
+        $this->call([
+            UserSeeder::class
         ]);
     }
 }

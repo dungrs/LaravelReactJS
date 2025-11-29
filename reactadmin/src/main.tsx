@@ -15,6 +15,11 @@ import Dashboard from "./pages/dashboard";
 import User from "./pages/user/user/view";
 import UserCatalogue from "./pages/user/catalogue/view";
 
+import {
+    QueryClient,
+    QueryClientProvider
+} from 'react-query'
+
 const router = createBrowserRouter([
     {
         path: "/admin",
@@ -39,12 +44,15 @@ const router = createBrowserRouter([
     },
 ]);
 
+const queryClient = new QueryClient();
+
 createRoot(document.getElementById("root")!).render(
     <Provider store={store}>
-        <RouterProvider router={router} />
-        <ToastContainer />
+        <QueryClientProvider client={queryClient}>
+            <RouterProvider router={router} />
+            <ToastContainer />
+        </QueryClientProvider>
     </Provider>
-
     // <StrictMode>
     // </StrictMode>
 );
