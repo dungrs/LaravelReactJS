@@ -4,7 +4,8 @@ import { useEffect } from "react"
 // import { useToast } from "../contexts/ToastContext"
 import type { RootState } from "../redux/Store"
 import { useSelector } from "react-redux"
-import { useShowToast } from "../helpers/MyHelper"
+import { useLoadScript, useShowToast } from "../helpers/MyHelper"
+import Aside from "./aside";
 
 const Layout: React.FC = () => {
     const { showToast } = useShowToast();
@@ -19,10 +20,21 @@ const Layout: React.FC = () => {
         
     }, [message, type])
 
+    useLoadScript([
+        '/src/assets/libs/choices/choices.min.js',
+        '/src/assets/libs/lucide/umd/lucide.js',
+        '/src/assets/libs/popperjs/core/umd/popper.min.js',
+        '/src/assets/libs/simplebar/simplebar.min.js',
+        '/src/utils/app.js',
+        '/src/utils/starcode.bundle.js'
+    ])
+
     return (
-        <>
-            Đây là trang layout tổng
-            <Outlet />
+        <>  
+            <Aside />
+            <div className="main-content">
+                <Outlet />
+            </div>
         </>
     )
 }

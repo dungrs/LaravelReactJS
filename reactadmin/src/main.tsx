@@ -4,7 +4,6 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { store } from "./redux/Store";
 import { Provider } from "react-redux";
 
-
 import { ToastContainer } from "react-toastify";
 // import { ToastProvider } from "./contexts/ToastContext";
 import AuthMiddleware from "./middleware/AuthMiddleware";
@@ -13,7 +12,8 @@ import LoginMiddleware from "./middleware/LoginMiddleware";
 import Layout from "./components/layout";
 import Login from "./pages/login";
 import Dashboard from "./pages/dashboard";
-import User from "./pages/user/user";
+import User from "./pages/user/user/view";
+import UserCatalogue from "./pages/user/catalogue/view";
 
 const router = createBrowserRouter([
     {
@@ -33,7 +33,8 @@ const router = createBrowserRouter([
         ),
         children: [
             { path: "/dashboard", element: <Dashboard />,},
-            { path: "/User", element: <User />,},
+            { path: "/user/catalogue/index", element: <UserCatalogue />,},
+            { path: "/user/index", element: <User />,},
         ]
     },
 ]);
